@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">🤖</div>
+        <div>
+          <h1>Tunyt Agent</h1>
+          <div class="brand-sub">Jarvis Edition v2.0</div>
+        </div>
+      </div>
+      <div class="status" id="status">Idle</div>
+    </header>
+
+    <section class="controls">
+      <button id="btnStart" class="btn primary">▶ Start Agent</button>
+      <button id="btnStop" class="btn danger" disabled>⏹ Stop</button>
+    </section>
+
+    <section class="autopilot-toggle">
+      <label class="toggle-label">
+        <input type="checkbox" id="autopilotToggle">
+        <span class="toggle-slider"></span>
+        <span class="toggle-text">✈️ Autopilot — run while I browse</span>
+      </label>
+    </section>
+
+    <!-- Agent Thought -->
+    <section class="thought-box">
+      <div class="thought-header">
+        <span class="thought-label">💭 Agent Thought</span>
+        <span class="thought-mode" id="modeBadge">—</span>
+      </div>
+      <div class="thought-text" id="agentThought">Waiting to start...</div>
+    </section>
+
+    <!-- Learning Status -->
+    <section class="learning-box">
+      <div class="learning-header">
+        <span class="learning-label">🧠 Learning</span>
+        <span class="learning-score" id="learningScore">—</span>
+      </div>
+      <div class="learning-bar">
+        <div class="learning-fill" id="learningFill" style="width: 0%"></div>
+      </div>
+      <div class="learning-details" id="learningDetails">No data yet</div>
+    </section>
+
+    <!-- Daily Budget -->
+    <section class="budget">
+      <div class="budget-title">Daily Budget</div>
+      <div class="budget-grid">
+        <div class="budget-item" id="budgetLikes">
+          <span class="budget-icon">❤️</span>
+          <span class="budget-value" id="likes">0</span><span class="budget-max" id="likesMax">/35</span>
+          <span class="budget-label">Likes</span>
+        </div>
+        <div class="budget-item" id="budgetReplies">
+          <span class="budget-icon">💬</span>
+          <span class="budget-value" id="replies">0</span><span class="budget-max" id="repliesMax">/25</span>
+          <span class="budget-label">Replies</span>
+        </div>
+        <div class="budget-item" id="budgetRetweets">
+          <span class="budget-icon">🔄</span>
+          <span class="budget-value" id="retweets">0</span><span class="budget-max" id="retweetsMax">/8</span>
+          <span class="budget-label">RTs</span>
+        </div>
+        <div class="budget-item" id="budgetFollows">
+          <span class="budget-icon">👤</span>
+          <span class="budget-value" id="follows">0</span><span class="budget-max" id="followsMax">/12</span>
+          <span class="budget-label">Follows</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Actions -->
+    <section class="action-log">
+      <div class="action-log-header">
+        <span class="action-log-label">📋 Recent Actions</span>
+        <span class="action-log-count" id="actionCount">0 total</span>
+      </div>
+      <div class="action-log-list" id="actionLog">
+        <div class="action-log-empty">No actions yet</div>
+      </div>
+    </section>
+
+    <!-- Feedback Panel -->
+    <section class="feedback-panel" id="feedbackPanel" style="display:none">
+      <div class="feedback-label">📝 Review last reply</div>
+      <div class="feedback-context">
+        <div class="feedback-post" id="feedbackPostText"></div>
+        <div class="feedback-arrow">↳</div>
+        <div class="feedback-reply" id="feedbackReplyPreview"></div>
+      </div>
+      <div class="feedback-tags" id="feedbackTags"></div>
+      <textarea class="feedback-correction" id="feedbackCorrection" placeholder="What would you have said instead? (optional)"></textarea>
+      <div class="feedback-buttons">
+        <button class="feedback-btn good" id="btnGoodReply" title="This reply sounds like me">🔥 Good</button>
+        <button class="feedback-btn bad" id="btnBadReply" title="This reply doesn't sound right">💩 Bad</button>
+      </div>
+    </section>
+
+    <!-- RL Stats Row -->
+    <section class="rl-info">
+      <div class="rl-row">
+        <span id="trendingBadge">Trends: —</span>
+        <span id="stratBadge">Strats: —</span>
+        <span id="winRateBadge">Win: —</span>
+      </div>
+    </section>
+
+    <!-- Configuration -->
+    <section class="config">
+      <details>
+        <summary>⚙️ Configuration</summary>
+        <div class="field">
+          <label>OpenAI API Key</label>
+          <input type="password" id="apiKey" placeholder="sk-...">
+        </div>
+        <div class="field">
+          <label>Model</label>
+          <select id="model">
+            <option value="gpt-4o-mini">gpt-4o-mini</option>
+            <option value="gpt-4o">gpt-4o</option>
+            <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+          </select>
+        </div>
+        <div class="field row">
+          <label>❤️ Max Likes/day</label>
+          <input type="number" id="maxLikes" value="35" min="0" max="200">
+        </div>
+        <div class="field row">
+          <label>💬 Max Replies/day</label>
+          <input type="number" id="maxReplies" value="25" min="0" max="100">
+        </div>
+        <div class="field row">
+          <label>🔄 Max Retweets/day</label>
+          <input type="number" id="maxRetweets" value="8" min="0" max="50">
+        </div>
+        <div class="field row">
+          <label>👤 Max Follows/day</label>
+          <input type="number" id="maxFollows" value="12" min="0" max="50">
+        </div>
+        <button id="btnSave" class="btn secondary">Save Limits</button>
+        <button id="btnResetRL" class="btn danger small">Reset Learning Data</button>
+      </details>
+    </section>
+
+    <!-- Strategy Report -->
+    <section class="strategy">
+      <details>
+        <summary>🧠 Strategy Report</summary>
+        <div id="strategyOutput" class="strategy-content">Run the bot to build strategy data.</div>
+      </details>
+    </section>
+
+    <!-- Log -->
+    <section class="log">
+      <div id="logOutput">Ready</div>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
